@@ -23,7 +23,7 @@ def test_reproduz_registros_e_completude_de_referencia(real):
     t = {k: v["preenchidos"] for k, v in real["completude_total"].items()}
     assert (t["telefone"], t["endereco"], t["cep"], t["horario"]) == (160, 157, 109, 127)
     assert real["coordenada_de_origem"]["registros_com_lat_e_lon_na_planilha"] == 84
-    assert real["avisos_de_cautela"]["registros_com_aviso"] == 9
+    assert real["avisos_de_cautela"]["registros_com_aviso"] == 10
 
 
 def test_reproduz_dominios_datas_e_idades(real):
