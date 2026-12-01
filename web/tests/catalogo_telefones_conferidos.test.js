@@ -22,7 +22,7 @@ Object.entries(conferidos).forEach(([id, [tel, url]]) => {
   assert(s, id + " existe no catálogo publicado");
   assert.strictEqual(s.telefone, tel, id + ": telefone");
   assert.strictEqual(s.fonte_url, url, id + ": fonte");
-  assert.strictEqual(s.verificado_em, "2026-11-23", id + ": data da conferência");
+  assert.strictEqual(s.verificado_em, ["man-saude-ame", "man-saude-bezerra-de-menezes"].includes(id) ? "2026-12-01" : "2026-11-23", id + ": data da conferência (AME e Bezerra reconfirmados por ligação em 01/12/2026)");
   assert(s.conferido === true && s.estado_conferencia === "confirmado", id + ": conferido e confirmado");
   assert.strictEqual(unidade[id].contato.telefone, tel.split(" / ")[0], id + ": o cartão do orientador mostra o primeiro número");
 });
@@ -32,7 +32,7 @@ assert(/não informa os dias/.test(porId["man-fatec-esg"].observacao), "a Fatec 
 assert(/rodapé do site da Fatec Rio Claro/.test(porId["man-fatec-ia"].observacao) && /também consta na página deste curso/.test(porId["man-fatec-ia"].observacao), "a origem do telefone e do horário da Fatec IA está dita");
 
 const semFonte = [
-  "man-saude-hospital-municipal", "man-scfv-jd-brasilia", "man-scfv-apae-adulta", "man-etec-cps",
+  "man-scfv-jd-brasilia", "man-scfv-apae-adulta", "man-etec-cps",
   "man-sesi-eja", "man-faculdade-sesi", "man-sestsenat-cursos", "man-metamorfose", "man-peja-unesp"
 ];
 semFonte.forEach((id) => {

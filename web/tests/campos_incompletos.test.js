@@ -26,9 +26,9 @@ assert.deepStrictEqual(A.camposAusentes({ tipo: "assistencia", subtipo: "outro",
 const cat = JSON.parse(fs.readFileSync(path.join(web, "dados", "catalogo_manual.json"), "utf8")).servicos;
 assert.strictEqual(cat.length, 168);
 const sem = (c) => cat.filter((s) => !String(s[c] || "").trim()).length;
-assert.deepStrictEqual([sem("telefone"), sem("endereco"), sem("horario")], [9, 12, 105], "contagens de campos vazios mudaram: investigar");
+assert.deepStrictEqual([sem("telefone"), sem("endereco"), sem("horario")], [8, 11, 49], "contagens de campos vazios mudaram: investigar");
 const incompletos = cat.filter((s) => A.textoCamposAusentes(s));
-assert(incompletos.length >= 100 && incompletos.length <= 168);
+assert(incompletos.length >= 50 && incompletos.length <= 168, "após as ligações de 01/12/2026, 58 registros seguem com campo vazio");
 cat.forEach((s) => { if (!String(s.telefone || "").trim()) assert(/telefone/.test(A.textoCamposAusentes(s)), s.id); });
 const indice = JSON.parse(fs.readFileSync(path.join(web, "dados", "cep_indice.json"), "utf8")).ceps;
 const lista = MS.preparar(cat, indice);

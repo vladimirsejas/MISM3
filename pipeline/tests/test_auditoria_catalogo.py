@@ -21,7 +21,7 @@ def real():
 def test_reproduz_registros_e_completude_de_referencia(real):
     assert real["registros"] == 168
     t = {k: v["preenchidos"] for k, v in real["completude_total"].items()}
-    assert (t["telefone"], t["endereco"], t["cep"], t["horario"]) == (159, 156, 108, 63)
+    assert (t["telefone"], t["endereco"], t["cep"], t["horario"]) == (160, 157, 109, 119)
     assert real["coordenada_de_origem"]["registros_com_lat_e_lon_na_planilha"] == 84
     assert real["avisos_de_cautela"]["registros_com_aviso"] == 9
 
@@ -29,14 +29,14 @@ def test_reproduz_registros_e_completude_de_referencia(real):
 def test_reproduz_dominios_datas_e_idades(real):
     assert real["dominios"]["registros_em_dominios_municipais"] == 145 and real["dominios"]["dominios_municipais_com_registro"] == 4
     a = real["atualidade"]
-    assert (a["data_consulta_mais_antiga"], a["data_consulta_mais_recente"]) == ("2026-10-08", "2026-11-23")
+    assert (a["data_consulta_mais_antiga"], a["data_consulta_mais_recente"]) == ("2026-10-08", "2026-12-01")
     assert (a["idade_minima_dias"], a["idade_maxima_dias"]) == (16, 44)
 
 
 def test_reproduz_indicador_antigo_contra_marcacoes_explicitas(real):
     c = real["conferencia"]
-    assert c["indicador_antigo_conferido"]["valor"] == 166 and c["marcacoes_explicitas"] == 13
-    assert c["estados"] == {"confirmado": 11, "nao_confirmado": 2, "pendente": 155}
+    assert c["indicador_antigo_conferido"]["valor"] == 166 and c["marcacoes_explicitas"] == 62
+    assert c["estados"] == {"confirmado": 60, "nao_confirmado": 2, "pendente": 106}
     assert real["procedencia"]["generica"] == 9
 
 
