@@ -114,7 +114,7 @@ assert(!JSON.stringify(chi).includes("535-1461") || chi.telefone.includes("3527-
 assert(!/\(19\) 535-1461/.test(chi.telefone + chi.observacao), "telefone antigo de 7 dígitos removido");
 assert(chi.observacao.includes("chi@rc.saude-rioclaro.org.br") && /confirme por telefone/.test(chi.observacao), "o público atendido vem de blog sem data e deve pedir confirmação");
 const cei = porNome["Centro de Especialidade Infantil (CEI) “Antonio Carlos Rodrigues – Tute”"];
-assert(cei && cei.tipo === "saude" && cei.estado_conferencia === "nao_confirmado" && /11\/10\/2019/.test(cei.aviso + cei.fonte), "o CEI vem de notícia de 2019: deve constar como informação antiga");
+assert(cei && cei.tipo === "saude" && cei.estado_conferencia === "confirmado" && cei.verificado_em === "2026-12-01" && /11\/10\/2019/.test(cei.aviso + cei.fonte) && /pessoalmente/.test(cei.aviso), "o CEI veio de notícia de 2019 e foi confirmado pessoalmente em 01/12/2026: as duas coisas ficam à vista");
 assert.strictEqual(cei.telefone, "(19) 3523-3754 / (19) 3533-4055 / (19) 3524-5770");
 assert(/Rua 15, entre as avenidas 23 e 25/.test(cei.endereco) && /Criari/.test(cei.observacao) && /Caps IJ/.test(cei.observacao) && /CEO/.test(cei.observacao));
 assert(/odontologia do CHI/.test(porNome["Centro de Habilitação Infantil “Princesa Victória” (CHI)"].observacao), "a mudança da odontologia do CHI deve constar no cartão do CHI");
@@ -136,7 +136,7 @@ assert.strictEqual(porNome["UPA do Cervezão"].telefone, "(19) 3533-7272");
 assert.strictEqual(porNome["UPA — Unidade de Pronto Atendimento (Av. 29)"].telefone, "(19) 3522-1818");
 assert.strictEqual(porNome["CAPS III “18 de Maio”"].horario, "24 horas");
 assert.strictEqual(porNome["USF Mãe Preta I/II"].horario, "Dias úteis, das 7h às 19h", "três USFs funcionam até as 19h");
-assert.strictEqual(saude.filter((s) => /às 19h/.test(s.horario || "")).length, 3);
+assert.strictEqual(saude.filter((s) => /^USF/.test(s.nome) && /às 19h/.test(s.horario || "")).length, 3);
 assert.strictEqual(porNome["USF Terra Nova"].cnes || "", "", "sem correspondência segura no CNES: o código não pode ser chutado");
 assert.strictEqual(porNome["USF Ferraz"].cnes || "", "");
 const cn = saude.map((s) => s.cnes).filter(Boolean);
@@ -145,7 +145,7 @@ cn.forEach((c) => assert(/^\d{7}$/.test(c), "código CNES inválido: " + c));
 assert(/Rua M9, 66/.test(porNome["UPA do Cervezão"].endereco) && /Rua M-9, 66/.test(porNome["CAPS III “18 de Maio”"].endereco), "o mesmo endereço aparece em duas unidades na fonte e deve vir com aviso");
 assert(/confirme o local por telefone/.test(porNome["UPA do Cervezão"].observacao) && /confirme o local por telefone/.test(porNome["CAPS III “18 de Maio”"].observacao));
 const hosp = porNome["Hospital Público Municipal Maria Thereza Ramos Vitti"];
-assert(hosp && !hosp.endereco && !hosp.telefone && hosp.cnes === "5550874", "o hospital municipal só consta por nome: nada pode ser inventado");
+assert(hosp && !hosp.endereco && hosp.telefone === "(19) 3522-1448" && hosp.cnes === "5550874", "hospital municipal: telefone confirmado por ligação em 01/12/2026; endereço segue vazio, nada inventado");
 saude.forEach((s) => assert(s.fonte_url && s.verificado_em && s.fonte, "unidade sem fonte: " + s.nome));
 const apae = catalogo.servicos.filter((s) => s.subtipo === "apae");
 assert.strictEqual(apae.length, 2, "o site da APAE lista duas unidades de atendimento");
@@ -266,7 +266,7 @@ const cat = JSON.parse(ler("dados/catalogo_manual.json")); const lista = Array.i
   assert(s && s.tipo === "emprego_curso" && s.fonte_url && s.verificado_em, "curso profissionalizante ausente ou sem fonte/data: " + id);
 });
 const sest = lista.find((x) => x.id === "man-sestsenat");
-assert(sest.estado_conferencia !== "nao_confirmado" && /3522-1710/.test(sest.telefone) && /0800 700 9393/.test(sest.telefone) && sest.fonte_url === "https://www.sestsenat.org.br/home", "SEST SENAT: unidade confirmada por telefone, com o 0800 e o link do site");
+assert(sest.estado_conferencia !== "nao_confirmado" && !/3522-1710/.test(sest.telefone) && sest.telefone === "0800 700 9393" && sest.fonte_url === "https://www.sestsenat.org.br/home", "SEST SENAT: em 01/12/2026 só o 0800 atendia; o número local saiu");
 assert(/sócios/.test(sest.observacao), "o cartão do SEST SENAT deve dizer que a página da cidade é para sócios");
 const sestCursos = lista.find((x) => x.id === "man-sestsenat-cursos");
 assert(sestCursos.fonte_url === "https://www.sestsenat.org.br/cursos" && /mudam|muda/.test(sestCursos.observacao), "o cartão de cursos do SEST SENAT remete à página e diz que a lista muda");
@@ -358,7 +358,7 @@ assert(!/fetch\(|XMLHttpRequest|sendBeacon/.test(ler("jornada-ui.js") + ler("jor
 // Escolas municipais (página oficial "Unidades de ensino", 11/10/2026)
 const escolas = lista.filter((x) => x.subtipo === "escola_municipal");
 assert(escolas.length === 68, "devem estar cadastradas as 68 escolas municipais da página oficial; achei " + escolas.length);
-assert(escolas.every((x) => x.tipo === "creche" && x.fonte_url === "https://www.educacaorc.com.br/?r=secretaria/unidadeEnsino" && x.verificado_em === "2026-10-11" && x.endereco), "toda escola deve ter fonte, data e endereço");
+assert(escolas.every((x) => x.tipo === "creche" && x.fonte_url === "https://www.educacaorc.com.br/?r=secretaria/unidadeEnsino" && ["2026-10-11", "2026-12-01"].includes(x.verificado_em) && x.endereco), "toda escola deve ter fonte, data e endereço");
 assert(new Set(escolas.map((x) => x.id)).size === 68, "ids das escolas devem ser únicos");
 escolas.forEach((x) => assert(/^\(19\) \d{4,5}-\d{4}( \/ \(19\) \d{4,5}-\d{4})*$/.test(x.telefone) && !/0000/.test(x.telefone), "telefone da escola em formato inválido ou marcador vazio: " + x.nome + " " + x.telefone));
 assert(!escolas.some((x) => x.cep === "16504450" || x.cep === "13500000"), "CEP errado ou genérico da fonte não deve virar localização");

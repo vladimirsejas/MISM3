@@ -32,8 +32,8 @@ cat.forEach((s) => {
   assert.strictEqual(s.conferido, s.estado_conferencia === "confirmado", s.id + ": 'conferido' deve derivar do estado");
 });
 const csv = fs.readFileSync(path.join(web, "..", "catalogo", "servicos_manuais.csv"), "utf8");
-assert(cat.filter((s) => s.estado_conferencia === "confirmado").length === 11, "só a marcação explícita da planilha pode confirmar (DDM e os dez registros conferidos em 23/11/2026)");
-assert(cat.filter((s) => s.estado_conferencia === "pendente").length > 100, "campo vazio deve resultar em pendente");
+assert(cat.filter((s) => s.estado_conferencia === "confirmado").length === 67, "só a marcação explícita da planilha pode confirmar (DDM, os registros conferidos em 23/11/2026 e os confirmados por ligação em 01/12/2026)");
+assert(cat.filter((s) => s.estado_conferencia === "pendente").length >= 50, "campo vazio deve resultar em pendente (o número cai à medida que os lugares são confirmados por telefone)");
 
 /* a interface usa o estado e mostra o aviso de cautela sempre */
 const app = fs.readFileSync(path.join(web, "app.js"), "utf8");
