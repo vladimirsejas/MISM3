@@ -114,7 +114,7 @@ assert(!JSON.stringify(chi).includes("535-1461") || chi.telefone.includes("3527-
 assert(!/\(19\) 535-1461/.test(chi.telefone + chi.observacao), "telefone antigo de 7 dígitos removido");
 assert(chi.observacao.includes("chi@rc.saude-rioclaro.org.br") && /confirme por telefone/.test(chi.observacao), "o público atendido vem de blog sem data e deve pedir confirmação");
 const cei = porNome["Centro de Especialidade Infantil (CEI) “Antonio Carlos Rodrigues – Tute”"];
-assert(cei && cei.tipo === "saude" && cei.estado_conferencia === "nao_confirmado" && /11\/10\/2019/.test(cei.aviso + cei.fonte), "o CEI vem de notícia de 2019: deve constar como informação antiga");
+assert(cei && cei.tipo === "saude" && cei.estado_conferencia === "confirmado" && cei.verificado_em === "2026-12-01" && /11\/10\/2019/.test(cei.aviso + cei.fonte) && /pessoalmente/.test(cei.aviso), "o CEI veio de notícia de 2019 e foi confirmado pessoalmente em 01/12/2026: as duas coisas ficam à vista");
 assert.strictEqual(cei.telefone, "(19) 3523-3754 / (19) 3533-4055 / (19) 3524-5770");
 assert(/Rua 15, entre as avenidas 23 e 25/.test(cei.endereco) && /Criari/.test(cei.observacao) && /Caps IJ/.test(cei.observacao) && /CEO/.test(cei.observacao));
 assert(/odontologia do CHI/.test(porNome["Centro de Habilitação Infantil “Princesa Victória” (CHI)"].observacao), "a mudança da odontologia do CHI deve constar no cartão do CHI");
